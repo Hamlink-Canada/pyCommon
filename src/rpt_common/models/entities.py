@@ -57,6 +57,7 @@ class Entity(Base):
             name="valid_entity_type",
         ),
         CheckConstraint("length(name) BETWEEN 1 AND 200", name="valid_entity_name"),
+        CheckConstraint("approval_status IN ('pending', 'approved', 'rejected', 'suspended')", name="valid_entity_approval_status"),
         CheckConstraint(
             "(is_system_maintained = true AND owner_user_id IS NULL) OR "
             "(is_system_maintained = false AND owner_user_id IS NOT NULL)",
@@ -65,6 +66,7 @@ class Entity(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    approval_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", server_default=text("'pending'"))
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(String(2000))
     entity_type: Mapped[str] = mapped_column(String(32), nullable=False)
@@ -94,6 +96,16 @@ class Entity(Base):
             raise ValueError("invalid owner user ID")
         self.owner_user_id = user_id
         self.is_system_maintained = False
+
+    def approve_for_trusted_creation(self):
+        """Approve a new Entity created by a trusted application backend.
+
+        Call only from an authorized creation flow, never from client-supplied
+        approval state. Existing Entities use an administrative review flow.
+        """
+        if self.id is not None:
+            raise ValueError("trusted creation approval requires a new entity")
+        self.approval_status = "approved"
 
     def return_to_system_maintained(self):
         """Clear the owner; the local admin CLI coordinates admin removal."""

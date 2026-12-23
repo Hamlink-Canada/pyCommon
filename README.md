@@ -65,6 +65,10 @@ The initial revision is `0001_node_credentials`. Revision `0002_shared_entities`
 adds shared entity identities, call signs, ownership, and Entity Super Admin
 assignments. It is additive, so credential readers support both revisions while
 consumers update. Schema definitions and migrations must be reviewed together.
+Revision `0003_entity_approval` adds shared Entity approval status. Deploy
+credential readers that recognize this revision before applying it; older
+Central Auth packages may reject the new revision even though the credential
+table is unchanged.
 Fresh-install and repeated-upgrade tests cover SQLite;
 the Central Auth acceptance suite also exercises PostgreSQL and a SELECT-only role.
 
