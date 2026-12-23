@@ -14,6 +14,10 @@ A system-generated shared secret used to prove a node's identity during registra
 A shared organization identity that may be described as an organization, club,
 or association. An Entity is not a Repeater Association.
 
+**Entity approval**:
+System authorization for an Entity to operate as an approved organization across
+applications. An Entity may be pending, approved, rejected, or suspended.
+
 **Entity owner**:
 The Keycloak user who owns an Entity. An Entity with an owner is user-owned and
 is not system-maintained.
