@@ -57,7 +57,10 @@ class Entity(Base):
             name="valid_entity_type",
         ),
         CheckConstraint("length(name) BETWEEN 1 AND 200", name="valid_entity_name"),
-        CheckConstraint("approval_status IN ('pending', 'approved', 'rejected', 'suspended')", name="valid_entity_approval_status"),
+        CheckConstraint(
+            "approval_status IN ('pending', 'approved', 'rejected', 'suspended')",
+            name="valid_entity_approval_status",
+        ),
         CheckConstraint(
             "(is_system_maintained = true AND owner_user_id IS NULL) OR "
             "(is_system_maintained = false AND owner_user_id IS NOT NULL)",
@@ -66,7 +69,9 @@ class Entity(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    approval_status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", server_default=text("'pending'"))
+    approval_status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="pending", server_default=text("'pending'")
+    )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(String(2000))
     entity_type: Mapped[str] = mapped_column(String(32), nullable=False)
